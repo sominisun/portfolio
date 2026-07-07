@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Somin Bae — AI Creative Director · Brand Film · Character IP · Global Design PM</title>
+<meta name="description" content="Design wisdom, AI wizardry. AI brand films, character IP, rebranding, global design PM and corporate AI training — by Somin Bae, Seoul to global.">
+<meta property="og:title" content="Somin Bae — AI Creative Director">
+<meta property="og:description" content="Design wisdom, AI wizardry. AI brand films · Character IP · Branding · Global Design PM · AI Training.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='36' fill='%23FF9E00'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23FFFDF8'/%3E%3C/svg%3E">
+</head>
+<body class="noise">
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-logo" href="#top">SOMIN<em>&nbsp;BAE</em></a>
+  <div class="nav-links">
+    <a href="#stories" data-i18n="nav.stories"></a>
+    <a href="#films" data-i18n="nav.films"></a>
+    <a href="#ip" data-i18n="nav.ip"></a>
+    <a href="#edu" data-i18n="nav.edu"></a>
+    <a href="#services" data-i18n="nav.services"></a>
+    <a href="#works" data-i18n="nav.works"></a>
+    <a href="#contact" data-i18n="nav.contact"></a>
+  </div>
+  <div style="display:flex;gap:14px;align-items:center">
+    <div class="lang-toggle"><span data-lang="kr">KR</span><span data-lang="en">EN</span></div>
+    <button class="burger" aria-label="menu"><i></i><i></i><i></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow" data-i18n="hero.eyebrow"></div>
+      <h1><span class="l1"></span><br><span class="l2"></span></h1>
+      <p class="hero-sub rv in d2" data-i18n="hero.sub"></p>
+      <div class="hero-ctas rv in d2">
+        <a class="btn btn-primary" href="#stories" data-i18n="hero.cta1"></a>
+        <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2"></a>
+      </div>
+      <div class="hero-stats rv in d3">
+        <div class="stat"><b data-i18n="hero.stat1n"></b><span data-i18n="hero.stat1"></span></div>
+        <div class="stat"><b data-i18n="hero.stat2n"></b><span data-i18n="hero.stat2"></span></div>
+        <div class="stat"><b data-i18n="hero.stat3n"></b><span data-i18n="hero.stat3"></span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="twinkle" style="top:-4%;left:16%">✦</span>
+      <span class="twinkle" style="top:38%;left:-6%;animation-delay:1s">✧</span>
+      <span class="twinkle" style="bottom:-2%;right:30%;animation-delay:2s">✦</span>
+      <div class="float-card fc1">
+        <video src="assets/video/sunny-wave.mp4" poster="assets/video/sunny-wave-poster.jpg" autoplay muted loop playsinline></video>
+        <span class="fc-tag">SUNNY — AI IP</span>
+      </div>
+      <div class="float-card fc2">
+        <img src="assets/img/ai/char-think.webp" alt="SUNNY character thinking">
+      </div>
+      <div class="float-card fc3">
+        <video src="assets/video/sunny-nod.mp4" autoplay muted loop playsinline></video>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- BRAND MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track"></div></div>
+
+<!-- CASE STORIES -->
+<section id="stories">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv" data-i18n="stories.eyebrow"></div>
+      <h2 class="rv" data-i18n="stories.title"></h2>
+      <p class="rv d1" data-i18n="stories.sub"></p>
+    </div>
+    <div id="cases"></div>
+  </div>
+</section>
+
+<!-- AI FILMS -->
+<section id="films">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv" data-i18n="films.eyebrow"></div>
+      <h2 class="rv" data-i18n="films.title"></h2>
+      <p class="rv d1" data-i18n="films.sub"></p>
+    </div>
+    <div class="films-grid" id="films-grid"></div>
+    <div class="films-more rv"><a id="yt-more" target="_blank" rel="noopener" data-cur="↗">
+      <span data-i18n="films.channel"></span> ↗</a></div>
+  </div>
+</section>
+
+<!-- CHARACTER IP -->
+<section id="ip">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv" data-i18n="ip.eyebrow"></div>
+      <h2 class="rv" data-i18n="ip.title"></h2>
+      <p class="rv d1" data-i18n="ip.sub"></p>
+    </div>
+    <div class="process" id="process"></div>
+    <div class="clip-strip" id="clip-strip"></div>
+    <div class="sunny-gallery" id="sunny-gallery"></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="edu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv" data-i18n="edu.eyebrow"></div>
+      <h2 class="rv" data-i18n="edu.title"></h2>
+      <p class="rv d1" data-i18n="edu.sub"></p>
+    </div>
+    <div class="edu-grid" id="edu-grid"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv" data-i18n="services.eyebrow"></div>
+      <h2 class="rv" data-i18n="services.title"></h2>
+      <p class="rv d1" data-i18n="services.sub"></p>
+    </div>
+    <div class="svc-grid" id="svc-grid"></div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section id="strengths">
+  <div class="orb o5"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv" data-i18n="str.eyebrow"></div>
+      <h2 class="rv" data-i18n="str.title"></h2>
+      <p class="rv d1" data-i18n="str.sub"></p>
+    </div>
+    <div class="str-grid" id="str-grid"></div>
+  </div>
+</section>
+
+<!-- PAST WORKS -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv" data-i18n="works.eyebrow"></div>
+      <h2 class="rv" data-i18n="works.title"></h2>
+      <p class="rv d1" data-i18n="works.sub"></p>
+    </div>
+    <div class="filter-bar rv" id="filter-bar"></div>
+    <div class="works-grid" id="works-grid"></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv" data-i18n="journey.eyebrow"></div>
+      <h2 class="rv" data-i18n="journey.title"></h2>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="orb o4"></div>
+  <div class="wrap">
+    <div class="eyebrow rv" style="justify-content:center" data-i18n="contact.eyebrow"></div>
+    <h2><span class="rv" data-i18n="contact.title1"></span><br><span class="l2 rv d1" data-i18n="contact.title2"></span></h2>
+    <p class="sub rv d1" data-i18n="contact.sub"></p>
+    <div class="contact-links rv d2">
+      <a class="btn btn-primary" id="mail-link" data-i18n="contact.email"></a>
+      <a class="btn btn-ghost" id="li-link" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" id="yt-link" target="_blank" rel="noopener">YouTube ↗</a>
+    </div>
+    <div class="contact-mail rv d3"><a id="mail-link2"></a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="frow">
+    <div>© <span id="yy"></span> Somin Bae — AI Creative Director</div>
+    <div class="disclaimer" data-i18n="footer.disclaimer"></div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <div class="frame">
+    <button class="x">CLOSE ✕</button>
+    <div id="lb-content"></div>
+    <div class="lb-cap" id="lb-cap"></div>
+  </div>
+</div>
+
+<!-- FLIPBOOK -->
+<div class="book-lb" id="book" role="dialog" aria-modal="true">
+  <div class="book-head">
+    <div class="bt" id="book-title"></div>
+    <div class="bx">
+      <span id="book-count"></span>
+      <a id="book-pdf" download>↓ PDF</a>
+      <button id="book-close">CLOSE ✕</button>
+    </div>
+  </div>
+  <div class="book-stage" id="book-stage">
+    <div class="book-pages" id="book-pages"></div>
+    <button class="book-nav prev" id="book-prev">‹</button>
+    <button class="book-nav next" id="book-next">›</button>
+  </div>
+  <div class="book-foot">
+    <div class="book-dots" id="book-dots"></div>
+    <button class="book-auto" id="book-auto">▶ AUTO</button>
+  </div>
+</div>
+
+<script src="data/content.js"></script>
+<script src="js/main.js"></script>
+<script>document.getElementById('yy').textContent = new Date().getFullYear();</script>
+</body>
+</html>
