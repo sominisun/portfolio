@@ -10,10 +10,25 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='36' fill='%23FF9E00'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23FFFDF8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Somin Bae",
+  "alternateName": "배소민",
+  "jobTitle": "AI Creative Director · Global Design PM",
+  "email": "mailto:sominbae@gmail.com",
+  "knowsLanguage": ["ko", "en"],
+  "knowsAbout": ["AI brand film", "Character IP", "Brand identity", "CMF design", "Design project management", "Corporate AI training"],
+  "sameAs": [
+    "https://www.linkedin.com/in/somin-b-53363963/",
+    "https://www.youtube.com/@minisun2043"
+  ]
+}
+</script>
 </head>
 <body class="noise">
 
@@ -58,7 +73,7 @@
       <span class="twinkle" style="top:38%;left:-6%;animation-delay:1s">✧</span>
       <span class="twinkle" style="bottom:-2%;right:30%;animation-delay:2s">✦</span>
       <div class="float-card fc1">
-        <video src="assets/video/sunny-wave.mp4" poster="assets/video/sunny-wave-poster.jpg" autoplay muted loop playsinline></video>
+        <video src="assets/video/sunny-jump.mp4" poster="assets/video/sunny-jump-poster.jpg" autoplay muted loop playsinline></video>
         <span class="fc-tag">SUNNY — AI IP</span>
       </div>
       <div class="float-card fc2">
@@ -184,6 +199,7 @@
     <p class="sub rv d1" data-i18n="contact.sub"></p>
     <div class="contact-links rv d2">
       <a class="btn btn-primary" id="mail-link" data-i18n="contact.email"></a>
+      <button class="btn btn-ghost" id="copy-mail" data-i18n="contact.copy"></button>
       <a class="btn btn-ghost" id="li-link" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn btn-ghost" id="yt-link" target="_blank" rel="noopener">YouTube ↗</a>
     </div>
@@ -227,6 +243,21 @@
     <button class="book-auto" id="book-auto">▶ AUTO</button>
   </div>
 </div>
+
+<!-- AI CONCIERGE -->
+<button class="bot-fab" id="bot-fab"><span class="dot-live"></span><span data-i18n="bot.open"></span></button>
+<div class="bot-panel" id="bot-panel" role="dialog" aria-label="AI concierge">
+  <div class="bot-head">
+    <div><b data-i18n="bot.title"></b><small data-i18n="bot.status"></small></div>
+    <button id="bot-close" aria-label="close">✕</button>
+  </div>
+  <div class="bot-body" id="bot-body"></div>
+  <div class="bot-input">
+    <input id="bot-q" type="text" autocomplete="off">
+    <button id="bot-send" data-i18n="bot.send"></button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script src="data/content.js"></script>
 <script src="js/main.js"></script>

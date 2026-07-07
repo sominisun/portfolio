@@ -1,68 +1,75 @@
-# 포트폴리오 사이트 — 콘텐츠 업데이트 가이드
+# 포트폴리오 사이트 — 콘텐츠 업데이트 가이드 (v2)
 
-사이트의 모든 텍스트/작품/영상은 **`data/content.js` 파일 하나**로 관리됩니다.
-HTML/CSS를 몰라도 이 파일만 수정하면 됩니다. 수정 후 저장 → 새로고침 끝.
+모든 콘텐츠는 **`data/content.js` 파일 하나**로 관리됩니다. 수정 → 저장 → 새로고침 끝.
 
-## 1. 유튜브 영상 추가 (가장 자주 할 일)
+## 1. 유튜브 영상 추가 (AI 필름 섹션)
 
-`data/content.js`의 `films` 배열에 한 블록 추가:
-
+`films` 배열에 한 블록 추가:
 ```js
-{ id: '유튜브영상ID',                       // https://youtube.com/watch?v=여기부분
+{ id: '유튜브영상ID',            // youtube.com/watch?v=이부분
   tag:   { en: 'AI Brand Film', kr: 'AI 브랜드 필름' },
-  title: { en: 'English Title', kr: '한글 제목' },
-  desc:  { en: 'One-line description.', kr: '한 줄 설명' } },
+  title: { en: 'Title', kr: '제목' },
+  desc:  { en: 'One line.', kr: '한 줄 설명' } },
 ```
+- `featured: true` = 큰 카드 (1개만). 배열 순서 = 표시 순서. 썸네일 자동.
 
-- `featured: true`를 붙이면 큰 카드(2배 크기)로 표시됩니다. 1개만 지정하세요.
-- 썸네일은 유튜브에서 자동으로 가져옵니다. 이미지 준비 불필요.
-- 배열의 순서 = 화면 표시 순서.
+## 2. 케이스 스토리 추가 (문제→과정→결과)
 
-## 2. 과거 작업물 추가
+`cases` 배열에 추가. 미디어는 셋 중 하나:
+- `yt: '영상ID'` (유튜브), 또는
+- `img: 'assets/img/.../파일.webp'` (+ 선택 `gallery: [...]`), 또는
+- `video: 'assets/video/파일.mp4', poster: '...'`
+`problem / process / result` 각각 `{en, kr}` 로 작성.
+`cta`: `{type:'video'}` | `{type:'link', url:'...'}` | `{type:'anchor', url:'#섹션'}`
 
-1. 이미지 2개를 `assets/img/<카테고리>/` 에 넣기:
-   - `작품명.webp` — 큰 이미지 (가로 최대 1600px)
-   - `작품명_t.webp` — 썸네일 (가로 640px)
-   - 카테고리 폴더: `brand` `print` `space` `merch` `digital` `photo` `ai`
-2. `content.js`의 `works` 배열에 추가:
-   ```js
-   { id: '작품명', cat: 'brand', title: { en: 'Title', kr: '제목' }, meta: '클라이언트 · 연도' },
-   ```
+## 3. 과거 작업물 추가 (헤리티지 갤러리)
 
-> WebP 변환은 https://squoosh.app (무료, 설치 불필요)에서 하거나,
-> `E:\portfolio\_tools`의 변환 스크립트를 사용하세요:
-> `node convert.js` (목록은 스크립트 상단 SEL 배열에 추가)
-
-## 3. Sunny 클립 교체/추가
-
-`assets/video/`에 mp4를 넣고 `content.js`의 `sunny.clips`에 추가.
-큰 원본은 압축 필요 (ffmpeg):
-
+1. `assets/img/<카테고리>/작품명.webp` (최대 1600px) + `작품명_t.webp` (640px) 넣기
+   - 카테고리: `brand` `print` `space` `merch` `digital` `photo` `ai`
+2. `works` 배열에 추가:
+```js
+{ id: '작품명', cat: 'brand', title: { en: 'Title', kr: '제목' }, meta: '클라이언트 · 연도' },
 ```
-ffmpeg -i 원본.mp4 -vf scale=-2:720 -c:v libx264 -crf 27 -an 결과.mp4
+- 세로로 긴 보드는 `tall: true` → 호버 시 자동 스크롤 효과
+- 라이브 사이트가 있으면 `link: 'https://...'` → LIVE ↗ 배지
+
+## 4. 강의 자료 추가 (교육 섹션)
+
+`edu.decks`에 추가:
+```js
+{ id: '고유id', kind: 'deck',            // 또는 'booklet'(PDF 있을 때)
+  tag: { en: 'LECTURE DECK', kr: '강의안' },
+  title: { en: '...', kr: '...' }, desc: { en: '...', kr: '...' },
+  pdf: 'assets/edu/파일.pdf',            // 다운로드 제공 시
+  pages: [ { src: 'assets/edu/페이지.webp', r: 0.563 }, ... ] },  // r = 높이/너비
 ```
+PDF를 페이지 이미지로 바꾸려면: `cd E:\portfolio\_tools; node pdf-render.js <pdf> <출력폴더>`
 
-## 4. 문구 수정 (KR/EN)
+## 5. 이미지/영상 변환 도구 (E:\portfolio\_tools)
 
-`content.js`의 `i18n` 객체에서 해당 키의 `en` / `kr` 값을 수정.
-서비스 소개는 `services`, 경력 타임라인은 `timeline`에 있습니다.
+- 이미지 webp 변환: `node convert.js` (스크립트 상단 SEL 배열에 추가)
+- 영상 압축(720p):
+  `ffmpeg -i 원본.mp4 -vf scale=-2:720 -c:v libx264 -crf 27 -an 결과.mp4`
+  (강의 영상은 `-an` 빼고 `-c:a aac -b:a 96k`로 소리 유지)
 
-## 5. 로컬에서 미리보기
+## 6. 로컬 미리보기 & 배포
 
+```powershell
+npx http-server E:\portfolio\website -p 8123    # http://localhost:8123
+cd E:\portfolio\website; git add -A; git commit -m "update"; git push   # GitHub 반영
 ```
-npx http-server E:\portfolio\website -p 8123
-```
-브라우저에서 http://localhost:8123 접속.
+닷홈은 변경 파일을 FTP로 다시 업로드 (DEPLOY.md 참고).
 
 ## 폴더 구조
 
 ```
 website/
-├─ index.html          ← 구조 (수정할 일 거의 없음)
-├─ css/style.css       ← 디자인
-├─ js/main.js          ← 동작 (수정할 일 거의 없음)
-├─ data/content.js     ★ 모든 콘텐츠는 여기
+├─ index.html        구조
+├─ css/style.css     라이트 매직 테마
+├─ js/main.js        인터랙션 (커서·스파클·플립북·라이트박스)
+├─ data/content.js   ★ 모든 콘텐츠
 └─ assets/
    ├─ img/{ai,brand,print,space,merch,digital,photo}/
-   └─ video/           ← Sunny 클립 (mp4 + 포스터 jpg)
+   ├─ edu/           강의 슬라이드·PDF·강의영상
+   └─ video/         SUNNY 클립
 ```

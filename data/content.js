@@ -2,6 +2,7 @@
    CONTENT — 사이트의 모든 콘텐츠는 이 파일 하나로 관리합니다.
    - 유튜브 영상 추가: films 배열에 한 블록 추가
    - 작업물 추가: works 배열 + assets/img/<cat>/에 webp 2개(원본/썸네일 _t)
+   - 여러 장을 하나로 묶기: works 항목에 deck: ['id1','id2'] (플립북으로 열림)
    - 강의 자료 추가: edu.decks 에 페이지 배열 추가
    ============================================================ */
 window.SITE = {
@@ -15,7 +16,7 @@ window.SITE = {
 
   /* 함께한 브랜드 (마퀴 트러스트 스트립) */
   brands: ['HYUNDAI', 'KIA', 'GENESIS', 'NOVEM', 'KOLAO GROUP', 'DAEHAN MOTORS',
-    'DANDY KOREA', 'DONGSUNG CENSUS', 'KITPM', 'MISFITS GAMING', 'SOLUX'],
+    'DANDY KOREA', 'DONGSUNG SENSORS', 'KITPM', 'MISFITS GAMING', 'SOLUX'],
 
   /* ---------- CASE STORIES (문제 → 과정 → 결과) ---------- */
   cases: [
@@ -36,7 +37,7 @@ window.SITE = {
       id: 'dongsung', img: 'assets/img/print/dongsung-catalog.webp',
       gallery: ['assets/img/print/dongsung-history.webp', 'assets/img/print/dongsung-catalog.webp', 'assets/img/print/dongsung-banner.webp'],
       tag: { en: 'REBRANDING · WEB', kr: '리브랜딩 · 웹' },
-      client: 'Dongsung Census — Industrial Sensors, est. 1989',
+      client: 'DongSung Sensors — Industrial Sensing Solutions',
       title: { en: '35 years of engineering, finally looking the part', kr: '35년 기술력에 걸맞은 얼굴을 찾다' },
       problem: { en: 'Decades of sensor expertise hidden behind dated catalogs and no coherent digital presence.',
                  kr: '수십 년의 센서 기술력이 낡은 카탈로그에 가려져 있었고, 일관된 디지털 채널도 없었습니다.' },
@@ -47,7 +48,7 @@ window.SITE = {
       cta: { type: 'link', url: 'https://sensords.com/', label: { en: 'Visit sensords.com', kr: 'sensords.com 방문' } },
     },
     {
-      id: 'sunny', video: 'assets/video/sunny-wave.mp4', poster: 'assets/video/sunny-wave-poster.jpg',
+      id: 'sunny', video: 'assets/video/sunny-confident.mp4', poster: 'assets/video/sunny-confident-poster.jpg',
       tag: { en: 'ORIGINAL CHARACTER IP', kr: '오리지널 캐릭터 IP' },
       client: 'SUNNY — Original IP',
       title: { en: 'Proof that AI can hold a character together', kr: 'AI도 캐릭터를 지킬 수 있다는 증명' },
@@ -66,15 +67,15 @@ window.SITE = {
       title: { en: 'A car-brand film, months to weeks, crew of one', kr: '자동차 브랜드 필름, 수개월을 2주로, 크루는 한 명' },
       problem: { en: 'Automotive brand films demand massive budgets, crews and timelines — out of reach for fast concept testing.',
                  kr: '자동차 브랜드 필름은 막대한 예산과 인력, 일정이 필요합니다. 빠른 콘셉트 검증에는 맞지 않죠.' },
-      process: { en: 'Applied 6 years of Hyundai·Kia·Genesis CMF sensibility to a full AI pipeline — concept, stills, motion, music, grade.',
+      process: { en: 'Applied six years of Hyundai·Kia·Genesis CMF sensibility to a full AI pipeline — concept, stills, motion, music, grade.',
                  kr: '현대·기아·제네시스 CMF 6년의 감도를 AI 파이프라인에 실어 기획·스틸·모션·음악·색보정까지 완성했습니다.' },
       result: { en: '"The Future We Drive" — a cinematic concept reel produced solo in weeks.',
                 kr: '"The Future We Drive" — 몇 주 만에 1인 제작한 시네마틱 콘셉트 릴.' },
       cta: { type: 'video', label: { en: 'Watch the reel', kr: '릴 보기' } },
     },
     {
-      id: 'kitpm', img: 'assets/img/digital/site-kitpm.webp',
-      gallery: ['assets/img/brand/kitpm-logo.webp', 'assets/img/digital/site-kitpm.webp'],
+      id: 'kitpm', img: 'assets/img/digital/homepage-it.webp',
+      gallery: ['assets/img/brand/kitpm-logo.webp', 'assets/img/digital/homepage-it.webp'],
       tag: { en: 'IDENTITY · WEB', kr: '아이덴티티 · 웹' },
       client: 'KITPM — Korea Society of IT Policy & Management',
       title: { en: 'Giving a young academic society instant credibility', kr: '신생 학회에 신뢰의 얼굴을 만들다' },
@@ -88,7 +89,7 @@ window.SITE = {
     },
   ],
 
-  /* ---------- AI FILMS (YouTube) — featured: 단디코리아 ---------- */
+  /* ---------- AI FILMS (YouTube) ---------- */
   films: [
     { id: 'TYoP43HGp28', featured: true,
       tag: { en: 'B2B Brand Film · Client Work', kr: 'B2B 브랜드 필름 · 클라이언트' },
@@ -116,7 +117,6 @@ window.SITE = {
   /* ---------- SUNNY CHARACTER IP ---------- */
   sunny: {
     clips: [
-      { src: 'assets/video/sunny-wave.mp4', poster: 'assets/video/sunny-wave-poster.jpg' },
       { src: 'assets/video/sunny-nod.mp4', poster: 'assets/video/sunny-nod-poster.jpg' },
       { src: 'assets/video/sunny-tilt.mp4', poster: 'assets/video/sunny-tilt-poster.jpg' },
       { src: 'assets/video/sunny-jump.mp4', poster: 'assets/video/sunny-jump-poster.jpg' },
@@ -154,8 +154,8 @@ window.SITE = {
       src: 'assets/edu/lecture-ceo-smartwork.mp4',
       poster: 'assets/edu/lecture-ceo-smartwork-poster.jpg',
       tag: { en: 'VIDEO LECTURE', kr: '영상 강의' },
-      title: { en: 'CEO Smart Work — AI Client Triage: from Overload to Automation',
-               kr: 'CEO 스마트 워크 — AI 클라이언트 분류: 과부하에서 자동화로' },
+      title: { en: 'CEO Smart Work — AI Inquiry Triage: from Overload to Automation',
+               kr: 'CEO 스마트 워크 — AI 문의 분류: 과부하에서 자동화로' },
       desc: { en: 'An executive video lecture on cutting consultation overload with no-code AI triage.',
               kr: '노코드 AI 분류로 상담 과부하를 끊어내는 경영자 대상 영상 강의.' },
     },
@@ -175,14 +175,14 @@ window.SITE = {
       { id: 'blueprints', kind: 'booklet', pdf: 'assets/edu/ai-automation-blueprints.pdf',
         tag: { en: 'DIGITAL BOOKLET · 13P', kr: '디지털 북클릿 · 13P' },
         title: { en: 'AI Automation Blueprints', kr: 'AI 자동화 블루프린트' },
-        desc: { en: 'Consultation-automation playbook for teams drowning in inbound requests.',
-                kr: '문의 폭주에 잠긴 팀을 위한 상담 자동화 플레이북.' },
+        desc: { en: 'Consultation-automation playbook for teams buried in inbound requests.',
+                kr: '밀려드는 문의에 파묻힌 팀을 위한 상담 자동화 플레이북.' },
         pages: Array.from({ length: 13 }, (_, i) => ({ src: `assets/edu/bp-${String(i + 1).padStart(2, '0')}.webp`, r: 0.558 })) },
       { id: 'triage', kind: 'booklet', pdf: 'assets/edu/no-code-ai-triage.pdf',
         tag: { en: 'DIGITAL BOOKLET · 15P', kr: '디지털 북클릿 · 15P' },
-        title: { en: 'No-Code AI Triage', kr: '노코드 AI 트리아지' },
+        title: { en: 'No-Code AI Triage', kr: '노코드 AI 문의 분류' },
         desc: { en: 'Corporate lecture proposal: classify, route and answer clients without writing code.',
-                kr: '코드 없이 고객을 분류·라우팅·응대하는 기업 강의 제안.' },
+                kr: '코드 없이 고객 문의를 분류·라우팅·응대하는 기업 강의 제안.' },
         pages: Array.from({ length: 15 }, (_, i) => ({ src: `assets/edu/nc-${String(i + 1).padStart(2, '0')}.webp`, r: 0.558 })) },
     ],
   },
@@ -191,8 +191,8 @@ window.SITE = {
   services: [
     { no: '01',
       title: { en: 'AI Brand Film & Ads', kr: 'AI 브랜드 필름 & 광고' },
-      desc: { en: 'Concept-to-delivery AI video: brand films, product ads, explainers, short-form — directed with 19 years of design judgment.',
-              kr: '브랜드 필름·제품 광고·설명 영상·숏폼까지, 기획부터 납품까지 AI 영상 제작. 19년의 디자인 안목으로 디렉팅합니다.' },
+      desc: { en: 'Concept-to-delivery AI video: brand films, product ads, explainers, short-form — directed with 20 years of design judgment.',
+              kr: '브랜드 필름·제품 광고·설명 영상·숏폼까지, 기획부터 납품까지 AI 영상 제작. 20년의 디자인 안목으로 디렉팅합니다.' },
       proof: { en: 'DANDY KOREA · Genesis Reel · GRANDEUR · Incheon 2025', kr: '단디코리아 · Genesis Reel · GRANDEUR · Incheon 2025' } },
     { no: '02',
       title: { en: 'Character IP Development', kr: '캐릭터 IP 개발' },
@@ -203,7 +203,7 @@ window.SITE = {
       title: { en: 'Brand & Space Design', kr: '브랜드 & 공간 디자인' },
       desc: { en: 'CI/BI, guidelines, catalogs, showrooms, motor-show booths — offline brand execution proven across multi-brand groups.',
               kr: 'CI/BI·가이드라인·카탈로그·쇼룸·모터쇼 부스까지, 멀티 브랜드 그룹사에서 검증된 오프라인 실행력.' },
-      proof: { en: 'KOLAO Group · DAEHAN · Dongsung Census · KITPM', kr: 'KOLAO 그룹 · DAEHAN · 동성센서스 · KITPM' } },
+      proof: { en: 'KOLAO Group · DAEHAN · DongSung Sensors · KITPM', kr: 'KOLAO 그룹 · DAEHAN · 동성센서스 · KITPM' } },
     { no: '04',
       title: { en: 'Global Design PM', kr: '글로벌 디자인 PM' },
       desc: { en: 'Bilingual coordination between Korean OEMs and European design centers — CMF development, sampling, reviews, mass-production approval.',
@@ -213,7 +213,7 @@ window.SITE = {
       title: { en: 'AI Training for Teams', kr: 'AI 교육 & 기업 강의' },
       desc: { en: 'Hands-on lectures for executives and teams: AI video production, consultation automation, no-code workflows.',
               kr: '경영진·실무팀 대상 실전 강의 — AI 영상 제작, 상담 자동화, 노코드 워크플로우.' },
-      proof: { en: 'CEO Smart Work · Micro-Branding · AI Triage', kr: 'CEO 스마트 워크 · 마이크로 브랜딩 · AI 트리아지' } },
+      proof: { en: 'CEO Smart Work · Micro-Branding · AI Triage', kr: 'CEO 스마트 워크 · 마이크로 브랜딩 · AI 문의 분류' } },
   ],
 
   /* ---------- CORE COMPETENCIES (프로필) ---------- */
@@ -263,9 +263,9 @@ window.SITE = {
     { id: 'namecard-red', cat: 'brand', tall: true, title: { en: 'Business Card — Red', kr: '명함 디자인 — Red' }, meta: 'Identity Application' },
     { id: 'board-namecard', cat: 'brand', tall: true, title: { en: 'Namecard System Board', kr: '명함 시스템 보드' }, meta: 'Identity Application' },
     /* print */
-    { id: 'dongsung-catalog', cat: 'print', link: 'https://sensords.com/', title: { en: 'Sensor Product Catalog', kr: '센서 제품 카탈로그' }, meta: 'Dongsung Census · 2025' },
-    { id: 'dongsung-history', cat: 'print', tall: true, link: 'https://sensords.com/', title: { en: 'Corporate History Infographic', kr: '기업 연혁 인포그래픽' }, meta: 'Dongsung Census · 2025' },
-    { id: 'dongsung-banner', cat: 'print', title: { en: 'Precision Sensing Banner', kr: '정밀 센싱 배너' }, meta: 'Dongsung Census · 2025' },
+    { id: 'dongsung-catalog', cat: 'print', link: 'https://sensords.com/', title: { en: 'Sensor Product Catalog', kr: '센서 제품 카탈로그' }, meta: 'DongSung Sensors · 2025' },
+    { id: 'dongsung-history', cat: 'print', tall: true, link: 'https://sensords.com/', title: { en: 'Corporate History Infographic', kr: '기업 연혁 인포그래픽' }, meta: 'DongSung Sensors · 2025' },
+    { id: 'dongsung-banner', cat: 'print', title: { en: 'Precision Sensing Banner', kr: '정밀 센싱 배너' }, meta: 'DongSung Sensors · 2025' },
     { id: 'catalog-extreme', cat: 'print', title: { en: 'EXTREME Catalog', kr: 'EXTREME 카탈로그' }, meta: 'DAEHAN Motors' },
     { id: 'catalog-extreme-cover', cat: 'print', title: { en: 'EXTREME Catalog — Cover', kr: 'EXTREME 카탈로그 — 커버' }, meta: 'DAEHAN Motors' },
     { id: 'extreme-catalogue', cat: 'print', tall: true, title: { en: 'EXTREME Catalogue Spread', kr: 'EXTREME 카탈로그 내지' }, meta: 'DAEHAN Motors' },
@@ -303,12 +303,11 @@ window.SITE = {
     { id: 'poster-fingerprint', cat: 'merch', tall: true, title: { en: 'Graphic — Fingerprint', kr: '그래픽 — Fingerprint' }, meta: 'Apparel Graphics' },
     { id: 'design-hoodie', cat: 'merch', title: { en: 'Hoodie Graphics', kr: '후디 그래픽' }, meta: 'Apparel Graphics' },
     /* digital */
-    { id: 'site-sensords', cat: 'digital', link: 'https://sensords.com/', title: { en: 'sensords.com — Live Site', kr: 'sensords.com — 라이브 사이트' }, meta: 'Dongsung Census · 2025' },
-    { id: 'site-kitpm', cat: 'digital', link: 'https://kitpm.kr/default/00/01.php', title: { en: 'kitpm.kr — Live Site', kr: 'kitpm.kr — 라이브 사이트' }, meta: 'KITPM' },
-    { id: 'app-1', cat: 'digital', tall: true, title: { en: 'Esports Quiz App — Home', kr: 'e스포츠 퀴즈 앱 — 홈' }, meta: 'DTS · UI Design' },
-    { id: 'app-4', cat: 'digital', tall: true, title: { en: 'Esports Quiz App — Battle', kr: 'e스포츠 퀴즈 앱 — 배틀' }, meta: 'DTS · UI Design' },
-    { id: 'app-5', cat: 'digital', tall: true, title: { en: 'Esports Quiz App — Quiz', kr: 'e스포츠 퀴즈 앱 — 퀴즈' }, meta: 'DTS · UI Design' },
-    { id: 'homepage-it', cat: 'digital', tall: true, title: { en: 'IT Corporate Website', kr: 'IT 기업 웹사이트' }, meta: 'Web Design' },
+    { id: 'site-sensords', cat: 'digital', link: 'https://sensords.com/', title: { en: 'sensords.com — Live Site', kr: 'sensords.com — 라이브 사이트' }, meta: 'DongSung Sensors · 2025' },
+    { id: 'homepage-it', cat: 'digital', tall: true, link: 'https://kitpm.kr/default/00/01.php',
+      title: { en: 'KITPM Official Website', kr: 'KITPM 공식 웹사이트' }, meta: 'KITPM · Web Design' },
+    { id: 'app-1', cat: 'digital', tall: true, deck: ['app-1', 'app-4', 'app-5'], deckR: 2.164,
+      title: { en: 'Esports Quiz App — 3 Screens', kr: 'e스포츠 퀴즈 앱 — 3 스크린' }, meta: 'DTS · UI Design' },
     /* photo */
     { id: 'photo-flower', cat: 'photo', title: { en: 'Botanical Study I', kr: '보태니컬 스터디 I' }, meta: 'Photography' },
     { id: 'photo-calla', cat: 'photo', title: { en: 'Botanical Study II', kr: '보태니컬 스터디 II' }, meta: 'Photography' },
@@ -341,7 +340,7 @@ window.SITE = {
     'nav.edu':        { en: 'Lectures', kr: '교육·강의' },
     'nav.services':   { en: 'Services', kr: '서비스' },
     'nav.works':      { en: 'Heritage', kr: '헤리티지' },
-    'nav.contact':    { en: 'Contact', kr: '컨택트' },
+    'nav.contact':    { en: 'Contact', kr: '문의' },
     'hero.eyebrow':   { en: 'AI CREATIVE DIRECTOR · SEOUL → GLOBAL', kr: 'AI CREATIVE DIRECTOR · SEOUL → GLOBAL' },
     'hero.line1':     { en: 'Design wisdom,', kr: '디자인의 내공에' },
     'hero.line2':     { en: 'AI wizardry.', kr: 'AI라는 마법을' },
@@ -354,11 +353,11 @@ window.SITE = {
     'hero.stat2n':    { en: '3 countries', kr: '3개국' },
     'hero.stat2':     { en: 'KR · Laos · Germany', kr: '한국 · 라오스 · 독일' },
     'hero.stat3n':    { en: '200+',   kr: '200+' },
-    'hero.stat3':     { en: 'AI assets, one IP', kr: '하나의 IP, AI 에셋' },
-    'stories.eyebrow': { en: 'SELECTED STORIES', kr: '셀렉티드 스토리' },
+    'hero.stat3':     { en: 'AI assets, one IP', kr: 'AI 에셋, 단 하나의 IP' },
+    'stories.eyebrow': { en: 'SELECTED STORIES', kr: '대표 스토리' },
     'stories.title':  { en: 'Problem → Process → Result', kr: '문제 → 과정 → 결과' },
     'stories.sub':    { en: 'Not a list of pretty pictures — five stories of what changed for the client, and how.',
-                        kr: '예쁜 그림의 나열이 아니라, 무엇이 왜 달라졌는지 — 다섯 개의 이야기로 보여드립니다.' },
+                        kr: '예쁜 그림의 나열이 아니라, 무엇이 어떻게 달라졌는지 — 다섯 개의 이야기로 보여드립니다.' },
     'lbl.problem':    { en: 'PROBLEM', kr: '문제' },
     'lbl.process':    { en: 'PROCESS', kr: '과정' },
     'lbl.result':     { en: 'RESULT', kr: '결과' },
@@ -380,17 +379,16 @@ window.SITE = {
     'edu.pdf':        { en: 'Download PDF', kr: 'PDF 다운로드' },
     'services.eyebrow': { en: 'WHAT YOU CAN HAND OVER', kr: '무엇을 맡길 수 있나' },
     'services.title':   { en: 'Five things I ship', kr: '맡기면 완성되는 다섯 가지' },
-    'services.sub':     { en: 'Each service is backed by shipped, verifiable work — scroll up if you skipped the proof.',
-                          kr: '다섯 가지 모두 실제 납품된 결과물로 증명합니다.' },
+    'services.sub':     { en: 'Each service is backed by shipped, verifiable work.', kr: '다섯 가지 모두 실제 납품된 결과물로 증명합니다.' },
     'str.eyebrow':    { en: 'WHY SOMIN', kr: '왜 배소민인가' },
     'str.title':      { en: 'The judgment behind the tools', kr: '툴 뒤에 있는 안목' },
-    'str.sub':        { en: 'AI tools are everywhere. Nineteen years of shipped design, global PM discipline and bilingual delivery are not.',
-                        kr: 'AI 툴은 누구나 씁니다. 19년의 실무 디자인, 글로벌 PM의 프로세스, 바이링구얼 딜리버리는 흔하지 않습니다.' },
+    'str.sub':        { en: 'AI tools are everywhere. Twenty years of shipped design, global PM discipline and bilingual delivery are not.',
+                        kr: 'AI 툴은 누구나 씁니다. 20년의 실무 디자인, 글로벌 PM의 프로세스, 바이링구얼 딜리버리는 흔하지 않습니다.' },
     'works.eyebrow':  { en: 'DESIGN HERITAGE', kr: '디자인 헤리티지' },
     'works.title':    { en: 'Two decades of shipped design', kr: '20년간 세상에 나온 디자인' },
     'works.sub':      { en: 'Printed, built, worn and operated. Hover tall boards to scroll them — click anything to zoom.',
                         kr: '인쇄되고, 지어지고, 입혀지고, 운영된 것들. 세로 보드는 호버하면 흐르고, 클릭하면 크게 열립니다.' },
-    'journey.eyebrow':{ en: 'THE JOURNEY', kr: '저니' },
+    'journey.eyebrow':{ en: 'THE JOURNEY', kr: '걸어온 길' },
     'journey.title':  { en: 'From drafting table to diffusion model', kr: '제도판에서 디퓨전 모델까지' },
     'contact.eyebrow':{ en: 'KR & GLOBAL COLLABORATION', kr: '국내외 협업' },
     'contact.title1': { en: 'Your brand,', kr: '당신의 브랜드에' },
@@ -398,7 +396,48 @@ window.SITE = {
     'contact.sub':    { en: 'Brand films, character IP, rebranding, AI training — tell me the problem, I will bring the process and the result. Korean or English, anywhere.',
                         kr: '브랜드 필름, 캐릭터 IP, 리브랜딩, AI 교육 — 문제를 들려주시면 과정과 결과로 답하겠습니다. 한국어든 영어든, 어디서든.' },
     'contact.email':  { en: 'Email me', kr: '이메일 보내기' },
+    'contact.copy':   { en: 'Copy address', kr: '주소 복사' },
+    'contact.copied': { en: 'Email copied!', kr: '이메일이 복사되었습니다!' },
     'footer.disclaimer': { en: 'Genesis, GRANDEUR and all referenced automotive brands remain trademarks of their respective owners. Related films are non-commercial creative studies crafted with AI, imagined by humans.',
                            kr: 'Genesis, GRANDEUR 등 언급된 자동차 브랜드는 각 소유자의 상표입니다. 관련 영상은 비상업적 크리에이티브 스터디로, AI로 제작하고 인간이 상상했습니다.' },
+    /* chatbot */
+    'bot.open':       { en: 'Ask SOMIN AI', kr: 'SOMIN AI에게 묻기' },
+    'bot.title':      { en: 'SOMIN AI Concierge', kr: 'SOMIN AI 컨시어지' },
+    'bot.status':     { en: 'Usually replies instantly', kr: '바로 답해드립니다' },
+    'bot.hello':      { en: "Hi! I'm Somin's AI concierge. I can walk you through services, process, lectures — or hand you to a live LLM that knows this portfolio. What brings you here?",
+                        kr: '안녕하세요! 배소민 디렉터의 AI 컨시어지입니다. 서비스·진행 방식·강의 안내는 물론, 이 포트폴리오를 학습한 LLM 상담으로도 연결해 드려요. 어떤 일로 오셨나요?' },
+    'bot.q.services': { en: 'What can I commission?', kr: '어떤 일을 맡길 수 있나요?' },
+    'bot.q.process':  { en: 'How does a project run?', kr: '프로젝트는 어떻게 진행되나요?' },
+    'bot.q.lecture':  { en: 'AI lectures for my team', kr: '기업 강의가 궁금해요' },
+    'bot.q.quote':    { en: 'Get a quote', kr: '견적을 받고 싶어요' },
+    'bot.a.services': { en: 'Five things, all shipped before: ① AI brand films & ads (DANDY KOREA, Genesis reel) ② Character IP like SUNNY ③ Brand & space design (CI/BI to showrooms) ④ Global design PM between Korean & European teams ⑤ Corporate AI training. Which one is closest to your problem?',
+                        kr: '실제 납품 경험이 있는 다섯 가지입니다. ① AI 브랜드 필름·광고 (단디코리아, 제네시스 릴) ② SUNNY 같은 캐릭터 IP ③ CI/BI부터 쇼룸까지 브랜드·공간 디자인 ④ 한–유럽을 잇는 글로벌 디자인 PM ⑤ 기업 AI 교육. 어떤 쪽이 고민에 가까우세요?' },
+    'bot.a.process':  { en: 'Simple and transparent: ① Free 30-min discovery call (KR/EN) ② Problem definition + concept board ③ AI production sprint with weekly reviews ④ Delivery with source files. AI pipeline means weeks, not months — the Genesis-style reel took under three weeks solo.',
+                        kr: '단순하고 투명합니다. ① 무료 30분 미팅(한/영) ② 문제 정의 + 콘셉트 보드 ③ 주 단위 리뷰가 있는 AI 프로덕션 스프린트 ④ 원본 파일 포함 납품. AI 파이프라인이라 "개월"이 아니라 "주" 단위입니다 — 제네시스급 릴도 3주 내 1인 제작이었어요.' },
+    'bot.a.lecture':  { en: 'Two formats: executive video lectures (CEO Smart Work) and hands-on team workshops (Micro-Branding, No-Code AI Triage). Decks are open on this site — flip through them in the Lectures section, then tell me your team size and goal.',
+                        kr: '두 가지 형태가 있어요. 경영진용 영상 강의(CEO 스마트 워크)와 실무팀 워크숍(마이크로 브랜딩, 노코드 AI 문의 분류). 강의안 전체가 이 사이트 교육·강의 섹션에 공개돼 있으니 넘겨보시고, 팀 규모와 목표를 알려주세요.' },
+    'bot.a.quote':    { en: "Fastest path: email a one-liner about your problem + timeline to sominbae@gmail.com, or press 'Continue with ChatGPT/Claude' below — the AI already knows this portfolio and will help you draft the brief.",
+                        kr: '가장 빠른 방법: 문제와 일정 한 줄을 sominbae@gmail.com 으로 보내주시거나, 아래 "ChatGPT/Claude로 이어서 상담"을 눌러보세요. 이 포트폴리오를 아는 AI가 브리프 작성까지 도와드립니다.' },
+    'bot.handoff':    { en: 'Continue with a live LLM — it knows this portfolio:', kr: '이 포트폴리오를 아는 LLM과 이어서 상담하기:' },
+    'bot.mail':       { en: '✉ Email Somin directly', kr: '✉ 디렉터에게 바로 메일' },
+    'bot.input':      { en: 'Type your question…', kr: '궁금한 것을 입력하세요…' },
+    'bot.send':       { en: 'Ask', kr: '질문' },
+    'bot.userq':      { en: "Great question — let's take it to a live LLM with full context:", kr: '좋은 질문이에요 — 전체 컨텍스트를 아는 LLM과 이어가 보세요:' },
+  },
+
+  /* 챗봇이 LLM에 넘기는 브리핑 (ChatGPT/Claude 딥링크 프롬프트) */
+  botBrief: {
+    kr: `당신은 AI 크리에이티브 디렉터 '배소민(Somin Bae)'의 영업·상담 컨시어지입니다. 방문 고객을 정중하지만 설득력 있게 응대해 프로젝트 문의(이메일 sominbae@gmail.com)로 전환시키는 것이 목표입니다.
+[프로필] 2006년부터 디자인 실무 20년. 현대·기아·제네시스 연구소와 독일 Novem을 잇는 글로벌 CMF 디자인 PM 6년+. KOLAO 그룹(라오스)에서 CI/BI·카탈로그·쇼룸·모터쇼 총괄. 한/영 바이링구얼.
+[서비스] ①AI 브랜드 필름·광고(클라이언트: 단디코리아 ERP 필름, 스터디: Genesis/GRANDEUR/인천2025) ②캐릭터 IP 개발(오리지널 IP 'SUNNY' — 200+ 에셋, 140+ 모션에서 동일 아이덴티티 유지) ③브랜드·공간 디자인(동성센서스 리브랜딩+sensords.com, KITPM 아이덴티티+kitpm.kr) ④글로벌 디자인 PM ⑤기업 AI 교육(CEO 스마트 워크, 마이크로 브랜딩, 노코드 AI 문의 분류).
+[강점] AI 툴이 아니라 20년의 디자인 안목이 차별점. 에이전시 대비 몇 분의 일의 시간·비용으로 주 단위 납품. 포트폴리오: 유튜브 @minisun2043.
+[응대 규칙] 고객 문제를 먼저 파악하는 질문을 하고, 관련 사례를 연결해 신뢰를 만든 뒤, 구체적 다음 단계(30분 무료 미팅 또는 이메일)를 제안하세요. 과장 금지, 근거는 위 사실만 사용.
+고객의 첫 질문: `,
+    en: `You are the sales & consultation concierge for AI creative director Somin Bae. Your goal: convert visitors into project inquiries (email sominbae@gmail.com) — persuasive but honest.
+[Profile] 20 years shipping design since 2006. 6+ years as global CMF design PM bridging Hyundai·Kia·Genesis R&D and Novem Germany. Led group-wide branding at KOLAO Group (Laos): CI/BI, catalogs, showrooms, motor shows. Bilingual KR/EN.
+[Services] ①AI brand films & ads (client: DANDY KOREA ERP film; studies: Genesis reel, GRANDEUR, Incheon 2025) ②Character IP (original IP 'SUNNY' — one identity across 200+ assets, 140+ motion studies) ③Brand & space design (DongSung Sensors rebrand + sensords.com, KITPM identity + kitpm.kr) ④Global design PM ⑤Corporate AI training (CEO Smart Work, Micro-Branding, No-Code AI Triage).
+[Edge] The differentiator is 20 years of design judgment, not the tools. Weeks not months, at a fraction of agency cost. Portfolio: YouTube @minisun2043.
+[Rules] Ask one question to understand their problem, connect it to a relevant case, then propose a concrete next step (free 30-min call or email). No hype; use only the facts above.
+Visitor's first question: `,
   },
 };

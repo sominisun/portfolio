@@ -1,7 +1,9 @@
 /* ============ SOMIN BAE — light magic build (content: data/content.js) ============ */
 (() => {
   const S = window.SITE;
-  let LANG = localStorage.getItem('lang') || 'kr';
+  /* 첫 방문 시 브라우저 언어로 자동 선택 (ko → KR, 그 외 → EN). 이후엔 사용자의 선택을 기억 */
+  let LANG = localStorage.getItem('lang') ||
+    ((navigator.language || 'ko').toLowerCase().startsWith('ko') ? 'kr' : 'en');
   const t = (o) => (typeof o === 'string' ? o : (o && (o[LANG] || o.en)) || '');
   const $ = (q, el = document) => el.querySelector(q);
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
@@ -16,6 +18,14 @@
     prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
     $('.nav').classList.toggle('scrolled', scrollY > 30);
   }, { passive: true });
+
+  /* scrollspy — 현재 섹션 내비 하이라이트 */
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    $$('.nav-links a').forEach(a =>
+      a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  $$('section[id], header[id]').forEach(s => spy.observe(s));
 
   /* custom cursor */
   const fine = matchMedia('(pointer:fine)').matches;
@@ -38,20 +48,14 @@
     });
   }
 
-  /* click sparkles ✨ */
-  const GLYPHS = ['✦', '✧', '✺', '●', '✶'];
+  /* click ripple — 단색, 은은한 파동 두 겹 */
   addEventListener('pointerdown', e => {
-    for (let i = 0; i < 9; i++) {
-      const s = document.createElement('span');
-      s.className = 'spark' + (i % 3 === 1 ? ' v' : i % 3 === 2 ? ' c' : '');
-      s.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-      const a = Math.random() * Math.PI * 2, d = 34 + Math.random() * 52;
-      s.style.setProperty('--dx', Math.cos(a) * d + 'px');
-      s.style.setProperty('--dy', Math.sin(a) * d + 'px');
-      s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
-      s.style.fontSize = (9 + Math.random() * 9) + 'px';
-      document.body.appendChild(s); setTimeout(() => s.remove(), 750);
-    }
+    ['', 'r2'].forEach(cls => {
+      const r = document.createElement('span');
+      r.className = ('ripple ' + cls).trim();
+      r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+      document.body.appendChild(r); setTimeout(() => r.remove(), 900);
+    });
   });
 
   /* magnetic buttons + tilt cards (delegated, survive re-render) */
@@ -80,6 +84,7 @@
     $$('[data-i18n]').forEach(el => { if (S.i18n[el.dataset.i18n]) el.textContent = t(S.i18n[el.dataset.i18n]); });
     $$('.lang-toggle span').forEach(s => s.classList.toggle('on', s.dataset.lang === LANG));
     document.documentElement.lang = LANG === 'kr' ? 'ko' : 'en';
+    const bq = $('#bot-q'); if (bq) bq.placeholder = t(S.i18n['bot.input']);
   }
 
   /* hero headline word animation */
@@ -214,19 +219,28 @@
     }));
   }
   function renderWorks() {
-    $('#works-grid').innerHTML = S.works.map(w => `
-      <figure class="work rv ${w.tall ? 'tall' : ''}" data-cat="${w.cat}"
-        data-full="assets/img/${w.cat}/${w.id}.webp" data-cur="VIEW"
+    $('#works-grid').innerHTML = S.works.map((w, i) => `
+      <figure class="work rv ${w.tall ? 'tall' : ''}" data-cat="${w.cat}" data-i="${i}"
+        data-full="assets/img/${w.cat}/${w.id}.webp" data-cur="${w.deck ? 'FLIP' : 'VIEW'}"
         data-t="${esc(t(w.title))} — ${w.meta}">
-        ${w.tall ? '<span class="tallbar">⇣ HOVER</span>' : ''}
+        ${w.deck ? `<span class="tallbar" style="opacity:1">◫ ${w.deck.length} SCREENS</span>` : (w.tall ? '<span class="tallbar">⇣ HOVER</span>' : '')}
         ${w.link ? `<a class="ext" href="${w.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">LIVE ↗</a>` : ''}
         <div class="imgbox"><img loading="lazy" src="assets/img/${w.cat}/${w.id}_t.webp" alt="${esc(t(w.title))}"></div>
         <figcaption class="cap"><span>${w.meta}</span><b>${t(w.title)}</b></figcaption>
       </figure>`).join('');
     $$('#works-grid .work').forEach(el => {
-      el.addEventListener('click', () =>
-        openLightbox(`<div class="imgwrap"><img src="${el.dataset.full}" alt=""></div>`, el.dataset.t, true));
-      if (el.classList.contains('tall')) tallPan(el);
+      const w = S.works[+el.dataset.i];
+      el.addEventListener('click', () => {
+        if (w.deck) {
+          openBook({
+            title: w.title, pdf: null,
+            pages: w.deck.map(id => ({ src: `assets/img/${w.cat}/${id}.webp`, r: w.deckR || 1 })),
+          });
+        } else {
+          openLightbox(`<div class="imgwrap"><img src="${el.dataset.full}" alt=""></div>`, el.dataset.t, true);
+        }
+      });
+      if (el.classList.contains('tall') && !w.deck) tallPan(el);
     });
   }
   /* tall boards: hover → swap to full image and slowly pan down */
@@ -398,7 +412,7 @@
   $$('.lang-toggle span').forEach(s => s.addEventListener('click', () => {
     if (s.dataset.lang === LANG) return;
     LANG = s.dataset.lang; localStorage.setItem('lang', LANG);
-    closeLightbox(); closeBook(); renderAll();
+    closeLightbox(); closeBook(); renderAll(); botReset();
   }));
 
   /* hero parallax cards */
@@ -422,6 +436,72 @@
     $('#yt-link').href = S.profile.youtube;
     $('#yt-more').href = S.profile.youtube;
   }
+
+  /* copy email + toast */
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+  $('#copy-mail').addEventListener('click', () =>
+    navigator.clipboard.writeText(S.profile.email).then(() => toast(t(S.i18n['contact.copied']))));
+
+  /* ================= AI concierge ================= */
+  const botPanel = $('#bot-panel'), botBody = $('#bot-body');
+  let botStarted = false;
+  const CHIP_KEYS = [['bot.q.services', 'bot.a.services'], ['bot.q.process', 'bot.a.process'],
+    ['bot.q.lecture', 'bot.a.lecture'], ['bot.q.quote', 'bot.a.quote']];
+
+  function botMsg(cls, text) {
+    const d = document.createElement('div');
+    d.className = 'msg ' + cls; d.textContent = text;
+    botBody.appendChild(d); botBody.scrollTop = botBody.scrollHeight;
+    return d;
+  }
+  function botChips() {
+    const w = document.createElement('div'); w.className = 'bot-chips';
+    CHIP_KEYS.forEach(([qk, ak]) => {
+      const b = document.createElement('button');
+      b.textContent = t(S.i18n[qk]);
+      b.addEventListener('click', () => {
+        botMsg('user', t(S.i18n[qk]));
+        setTimeout(() => { botMsg('bot', t(S.i18n[ak])); botHandoff(); botChips(); }, 350);
+        w.remove();
+      });
+      w.appendChild(b);
+    });
+    botBody.appendChild(w); botBody.scrollTop = botBody.scrollHeight;
+  }
+  function botHandoff(question) {
+    const brief = S.botBrief[LANG] + (question || (LANG === 'kr' ? '(고객이 아직 질문을 입력하지 않음 — 먼저 인사하고 필요한 것을 물어보세요)' : '(no question yet — greet and ask what they need)'));
+    const label = document.createElement('div');
+    label.className = 'msg bot'; label.textContent = t(S.i18n['bot.handoff']);
+    const w = document.createElement('div'); w.className = 'bot-handoff';
+    w.innerHTML = `
+      <a class="gpt" target="_blank" rel="noopener" href="https://chatgpt.com/?q=${encodeURIComponent(brief)}">ChatGPT ↗</a>
+      <a class="cld" target="_blank" rel="noopener" href="https://claude.ai/new?q=${encodeURIComponent(brief)}">Claude ↗</a>
+      <a class="mail" href="mailto:${S.profile.email}?subject=${encodeURIComponent(LANG === 'kr' ? '[프로젝트 문의] ' : '[Project inquiry] ')}${encodeURIComponent(question || '')}">${t(S.i18n['bot.mail'])}</a>`;
+    botBody.append(label, w); botBody.scrollTop = botBody.scrollHeight;
+  }
+  function botReset() {
+    botBody.innerHTML = ''; botStarted = false;
+    if (botPanel.classList.contains('open')) botStart();
+  }
+  function botStart() {
+    if (botStarted) return; botStarted = true;
+    botMsg('bot', t(S.i18n['bot.hello']));
+    botChips();
+  }
+  $('#bot-fab').addEventListener('click', () => { botPanel.classList.toggle('open'); botStart(); });
+  $('#bot-close').addEventListener('click', () => botPanel.classList.remove('open'));
+  function botAsk() {
+    const q = $('#bot-q').value.trim(); if (!q) return;
+    $('#bot-q').value = '';
+    botMsg('user', q);
+    setTimeout(() => { botMsg('bot', t(S.i18n['bot.userq'])); botHandoff(q); }, 350);
+  }
+  $('#bot-send').addEventListener('click', botAsk);
+  $('#bot-q').addEventListener('keydown', e => { if (e.key === 'Enter') botAsk(); });
 
   /* reveal on scroll */
   let ro;
