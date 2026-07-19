@@ -13,10 +13,20 @@
 
   /* scroll progress */
   const prog = document.createElement('div'); prog.className = 'progress'; document.body.appendChild(prog);
+  /* 스크롤 드리븐 마퀴 - 자동 루프 대신 스크롤 속도·방향에 반응 */
+  let mqHalf = 0;
+  const mqTrack = () => $('.marquee-track');
+  function mqMeasure() { const tr = mqTrack(); mqHalf = tr ? tr.scrollWidth / 2 : 0; }
+  addEventListener('resize', mqMeasure);
+
   addEventListener('scroll', () => {
     const h = document.documentElement;
     prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
     $('.nav').classList.toggle('scrolled', scrollY > 30);
+    if (mqHalf > 0) {
+      const x = -(((scrollY * .55) % mqHalf + mqHalf) % mqHalf);
+      mqTrack().style.transform = `translateX(${x}px)`;
+    }
   }, { passive: true });
 
   /* scrollspy - 현재 섹션 내비 하이라이트 */
@@ -291,6 +301,7 @@
   function renderMarquee() {
     const items = S.brands.map(b => `<span>${b}</span>`).join('');
     $('.marquee-track').innerHTML = items + items;
+    requestAnimationFrame(mqMeasure);
   }
 
   /* ================= lightbox ================= */
