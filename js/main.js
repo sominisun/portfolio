@@ -13,20 +13,23 @@
 
   /* scroll progress */
   const prog = document.createElement('div'); prog.className = 'progress'; document.body.appendChild(prog);
-  /* 스크롤 드리븐 마퀴 - 자동 루프 대신 스크롤 속도·방향에 반응 */
+  /* 스크롤 드리븐 마퀴 - 두 열이 스크롤에 서로 반대로 흐름 */
   let mqHalf = 0;
-  const mqTrack = () => $('.marquee-track');
-  function mqMeasure() { const tr = mqTrack(); mqHalf = tr ? tr.scrollWidth / 2 : 0; }
+  function mqMeasure() { const tr = $('.marquee-track'); mqHalf = tr ? tr.scrollWidth / 2 : 0; }
   addEventListener('resize', mqMeasure);
+  function mqUpdate() {
+    if (mqHalf <= 0) return;
+    const off = ((scrollY * .5) % mqHalf + mqHalf) % mqHalf;
+    const t1 = $('.marquee-track.mt1'), t2 = $('.marquee-track.mt2');
+    if (t1) t1.style.transform = `translateX(${-off}px)`;
+    if (t2) t2.style.transform = `translateX(${off - mqHalf}px)`;
+  }
 
   addEventListener('scroll', () => {
     const h = document.documentElement;
     prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
     $('.nav').classList.toggle('scrolled', scrollY > 30);
-    if (mqHalf > 0) {
-      const x = -(((scrollY * .55) % mqHalf + mqHalf) % mqHalf);
-      mqTrack().style.transform = `translateX(${x}px)`;
-    }
+    mqUpdate();
   }, { passive: true });
 
   /* scrollspy - 현재 섹션 내비 하이라이트 */
@@ -95,6 +98,7 @@
     $$('.lang-toggle span').forEach(s => s.classList.toggle('on', s.dataset.lang === LANG));
     document.documentElement.lang = LANG === 'kr' ? 'ko' : 'en';
     const bq = $('#bot-q'); if (bq) bq.placeholder = t(S.i18n['bot.input']);
+    const fab = $('#bot-fab'); if (fab) fab.title = t(S.i18n['bot.open']);
   }
 
   /* hero headline word animation */
@@ -300,8 +304,10 @@
 
   function renderMarquee() {
     const items = S.brands.map(b => `<span>${b}</span>`).join('');
-    $('.marquee-track').innerHTML = items + items;
-    requestAnimationFrame(mqMeasure);
+    $('.marquee').innerHTML =
+      `<div class="marquee-track mt1">${items}${items}</div>` +
+      `<div class="marquee-track mt2">${items}${items}</div>`;
+    requestAnimationFrame(() => { mqMeasure(); mqUpdate(); });
   }
 
   /* ================= lightbox ================= */

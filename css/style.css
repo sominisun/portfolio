@@ -406,13 +406,18 @@ footer .disclaimer { max-width: 640px; opacity: .8; line-height: 1.7; }
 /* ---------- AI concierge chatbot ---------- */
 .bot-fab {
   position: fixed; right: 22px; bottom: 22px; z-index: 350;
-  display: flex; align-items: center; gap: 10px;
-  background: var(--ink); color: #FFFDF8; font-family: var(--font-d); font-weight: 700;
-  font-size: 13.5px; letter-spacing: .04em; padding: 14px 22px; border-radius: 99px;
-  box-shadow: var(--shadow-lg); transition: transform .25s var(--ease);
+  width: 54px; height: 54px; border-radius: 50% !important;
+  display: grid; place-items: center; padding: 0;
+  background: var(--ink); color: #fff;
+  transition: transform .25s var(--ease), background .25s;
 }
-.bot-fab:hover { transform: translateY(-3px) scale(1.03); }
-.bot-fab .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #58C472; animation: pulse 1.8s infinite; }
+.bot-fab svg { width: 22px; height: 22px; }
+.bot-fab:hover { transform: translateY(-3px); background: var(--acc); }
+.bot-fab .dot-live {
+  position: absolute; top: 2px; right: 2px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #58C472; border: 2px solid #fff; animation: pulse 1.8s infinite;
+}
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(88, 196, 114, .5); } 50% { box-shadow: 0 0 0 7px rgba(88, 196, 114, 0); } }
 .bot-panel {
   position: fixed; right: 22px; bottom: 84px; z-index: 360;
@@ -622,14 +627,14 @@ section, footer { border-top: .5px solid var(--line); }
 /* 재생 버튼은 원형 */
 .play-badge { border-radius: 50% !important; }
 
-/* ---- 히어로: 물방울(원형) 버블 배치 ---- */
+/* ---- 히어로: 물방울 클러스터(서로 겹치는 원형) ---- */
 .float-card { border-radius: 50% !important; overflow: hidden; }
-.fc1 { width: 58%; aspect-ratio: 1; right: 2%; top: 2%; }
-.fc2 { width: 42%; aspect-ratio: 1; left: 2%; bottom: 12%; }
-.fc3 { width: 26%; aspect-ratio: 1; right: 10%; bottom: 0; }
+.fc1 { width: 56%; aspect-ratio: 1; right: 7%; top: 5%; z-index: 2; }
+.fc2 { width: 40%; aspect-ratio: 1; left: 12%; bottom: 24%; z-index: 3; }
+.fc3 { width: 23%; aspect-ratio: 1; right: 28%; bottom: 24%; z-index: 4; }
 .fc1 video, .fc2 img, .fc3 video { width: 100%; height: 100%; object-fit: cover; }
 .fc-tag {
-  left: 50%; transform: translateX(-50%); bottom: 9%;
+  left: 50%; transform: translateX(-50%); bottom: 10%;
   border: .5px solid var(--line);
 }
 
@@ -654,9 +659,23 @@ section, footer { border-top: .5px solid var(--line); }
 .tl-item:hover h3, .tl-item:hover p { transform: translateX(6px); }
 .tl-item.now .yr { color: var(--acc); }
 
-/* ---- 마퀴: 자동 루프 제거(스크롤 드리븐, JS 제어) ---- */
-.marquee-track { animation: none; will-change: transform; }
-.marquee-track span { font-size: 15px; }
+/* ---- 마퀴: 대형 디스플레이 타이포 2열, 스크롤 드리븐 ---- */
+.marquee { padding: 34px 0 30px; overflow: hidden; }
+.marquee-track {
+  animation: none; will-change: transform;
+  display: flex; width: max-content; gap: 0; line-height: 1;
+}
+.marquee-track + .marquee-track { margin-top: 6px; }
+.marquee-track span {
+  font-family: var(--font-d); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(34px, 5vw, 64px); letter-spacing: .01em;
+  color: var(--ink); white-space: nowrap; padding-right: 64px;
+  display: block; gap: 0;
+}
+.marquee-track span::after { content: none; }
+.marquee-track.mt2 span {
+  color: transparent; -webkit-text-stroke: 1px #B9B9B5; text-stroke: 1px #B9B9B5;
+}
 
 /* ---- 클립패스 리빌: 케이스 미디어가 크롭에서 펼쳐짐 ---- */
 .case-media.rv {
@@ -668,3 +687,7 @@ section, footer { border-top: .5px solid var(--line); }
 @media (max-width: 720px) {
   .tl-item { grid-template-columns: 90px 1fr; gap: 14px; }
 }
+
+/* 원형 예외 (사각 통일 규칙보다 뒤에서 확정) */
+.bot-fab, .play-badge, .float-card, .book-nav { border-radius: 50% !important; }
+.bot-fab .dot-live { border-radius: 50%; }
