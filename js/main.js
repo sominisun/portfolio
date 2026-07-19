@@ -1,4 +1,4 @@
-/* ============ SOMIN BAE — light magic build (content: data/content.js) ============ */
+/* ============ SOMIN BAE - light magic build (content: data/content.js) ============ */
 (() => {
   const S = window.SITE;
   /* 첫 방문 시 브라우저 언어로 자동 선택 (ko → KR, 그 외 → EN). 이후엔 사용자의 선택을 기억 */
@@ -19,7 +19,7 @@
     $('.nav').classList.toggle('scrolled', scrollY > 30);
   }, { passive: true });
 
-  /* scrollspy — 현재 섹션 내비 하이라이트 */
+  /* scrollspy - 현재 섹션 내비 하이라이트 */
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     $$('.nav-links a').forEach(a =>
@@ -48,7 +48,7 @@
     });
   }
 
-  /* click ripple — 단색, 은은한 파동 두 겹 */
+  /* click ripple - 단색, 은은한 파동 두 겹 */
   addEventListener('pointerdown', e => {
     ['', 'r2'].forEach(cls => {
       const r = document.createElement('span');
@@ -106,7 +106,7 @@
       if (c.yt) media = `<div class="case-media rv" data-yt="${c.yt}" data-cur="PLAY" data-t="${esc(t(c.title))}">
           <img loading="lazy" src="${ytThumb(c.yt)}" ${upThumb} alt="${esc(t(c.title))}">
           <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>`;
-      else if (c.video) media = `<div class="case-media rv" data-cur="✦"><video src="${c.video}" poster="${c.poster}" muted loop playsinline autoplay></video></div>`;
+      else if (c.video) media = `<div class="case-media rv"><video src="${c.video}" poster="${c.poster}" muted loop playsinline autoplay></video></div>`;
       else media = `<div class="case-media rv" data-full="${c.img}" data-cur="VIEW" data-t="${esc(t(c.title))}"><img loading="lazy" src="${c.img}" alt="${esc(t(c.title))}"></div>`;
       const thumbs = c.gallery ? `<div class="case-thumbs">${c.gallery.map(g =>
         `<img loading="lazy" src="${g.replace('.webp', '_t.webp')}" data-full="${g}" data-cur="VIEW" alt="">`).join('')}</div>` : '';
@@ -159,11 +159,11 @@
         <div class="body"><div class="no">${t(p.step)}</div><p>${t(p.cap)}</p></div>
       </div>`).join('');
     $('#clip-strip').innerHTML = S.sunny.clips.map(c =>
-      `<div class="clip rv" data-cur="✦"><video src="${c.src}" poster="${c.poster}" muted loop playsinline preload="none"></video></div>`).join('');
+      `<div class="clip rv"><video src="${c.src}" poster="${c.poster}" muted loop playsinline preload="none"></video></div>`).join('');
     $('#sunny-gallery').innerHTML = S.sunny.gallery.map(g =>
       `<div class="g rv" data-full="${g.img}" data-cur="VIEW"><img loading="lazy" src="${g.img.replace('.webp', '_t.webp')}" alt="SUNNY character IP"></div>`).join('');
     $$('#sunny-gallery .g').forEach(el => el.addEventListener('click', () =>
-      openLightbox(`<div class="imgwrap"><img src="${el.dataset.full}" alt=""></div>`, 'SUNNY — Original Character IP', true)));
+      openLightbox(`<div class="imgwrap"><img src="${el.dataset.full}" alt=""></div>`, 'SUNNY - Original Character IP', true)));
     const vio = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
     }), { threshold: .25 });
@@ -222,7 +222,7 @@
     $('#works-grid').innerHTML = S.works.map((w, i) => `
       <figure class="work rv ${w.tall ? 'tall' : ''}" data-cat="${w.cat}" data-i="${i}"
         data-full="assets/img/${w.cat}/${w.id}.webp" data-cur="${w.deck ? 'FLIP' : 'VIEW'}"
-        data-t="${esc(t(w.title))} — ${w.meta}">
+        data-t="${esc(t(w.title))} - ${w.meta}">
         ${w.deck ? `<span class="tallbar" style="opacity:1">◫ ${w.deck.length} SCREENS</span>` : (w.tall ? '<span class="tallbar">⇣ HOVER</span>' : '')}
         ${w.link ? `<a class="ext" href="${w.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">LIVE ↗</a>` : ''}
         <div class="imgbox"><img loading="lazy" src="assets/img/${w.cat}/${w.id}_t.webp" alt="${esc(t(w.title))}"></div>
@@ -473,7 +473,7 @@
     botBody.appendChild(w); botBody.scrollTop = botBody.scrollHeight;
   }
   function botHandoff(question) {
-    const brief = S.botBrief[LANG] + (question || (LANG === 'kr' ? '(고객이 아직 질문을 입력하지 않음 — 먼저 인사하고 필요한 것을 물어보세요)' : '(no question yet — greet and ask what they need)'));
+    const brief = S.botBrief[LANG] + (question || (LANG === 'kr' ? '(고객이 아직 질문을 입력하지 않음 - 먼저 인사하고 필요한 것을 물어보세요)' : '(no question yet - greet and ask what they need)'));
     const label = document.createElement('div');
     label.className = 'msg bot'; label.textContent = t(S.i18n['bot.handoff']);
     const w = document.createElement('div'); w.className = 'bot-handoff';

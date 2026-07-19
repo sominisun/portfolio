@@ -1,18 +1,18 @@
 /* ============ SOMIN BAE — AI Creative Portfolio · Light Magic ============ */
 :root {
-  --bg: #FFFDF8;
-  --bg2: #F7F3EA;
+  --bg: #FFFFFF;
+  --bg2: #F5F5F3;
   --panel: #FFFFFF;
-  --ink: #191611;
-  --dim: #6F6A5E;
-  --line: rgba(25, 22, 17, .09);
-  --acc: #FF9E00;
-  --acc2: #FF5C39;
-  --vio: #7C5CFF;
-  --grad: linear-gradient(100deg, #FFB300, #FF6B3D 55%, #FF3D77);
-  --grad-soft: linear-gradient(120deg, #FFF3D6, #FFE3D1 50%, #F1E8FF);
-  --shadow: 0 18px 50px rgba(60, 40, 10, .12);
-  --shadow-lg: 0 30px 80px rgba(60, 40, 10, .18);
+  --ink: #111111;
+  --dim: #595959;
+  --line: #E4E4E1;
+  --acc: #FF5C00;
+  --acc2: #FF5C00;
+  --vio: #FF5C00;
+  --grad: #FF5C00;
+  --grad-soft: #F5F5F3;
+  --shadow: none;
+  --shadow-lg: none;
   /* EN: Sofia Pro→Sofia Sans(무료), Avenir Next→Nunito Sans, Neue Helvetica→Inter 대체 체인
      KR: Noto Sans KR(본고딕, 무료 1순위 그대로) */
   --font-d: 'Sofia Sans', 'Nunito Sans', 'Inter', 'Noto Sans KR', sans-serif;
@@ -136,7 +136,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .marquee { border-block: 1px solid var(--line); padding: 20px 0; overflow: hidden; background: #fff; }
 .marquee-track { display: flex; gap: 64px; width: max-content; animation: scroll 36s linear infinite; }
 .marquee-track span { font-family: var(--font-d); font-size: 16px; letter-spacing: .18em; color: #B9B2A4; font-weight: 700; display: flex; align-items: center; gap: 64px; white-space: nowrap; }
-.marquee-track span::after { content: '✦'; color: var(--acc); font-size: 13px; }
+.marquee-track span::after { content: '/'; color: #C9C9C4; font-size: 13px; }
 @keyframes scroll { to { transform: translateX(-50%); } }
 
 /* ---------- sections ---------- */
@@ -263,7 +263,7 @@ section { position: relative; padding: clamp(90px, 10vw, 150px) clamp(20px, 4vw,
 .book-head { width: min(1100px, 94vw); display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 14px; }
 .book-head .bt { font-family: var(--font-d); font-weight: 700; font-size: clamp(14px, 1.6vw, 19px); }
 .book-head .bx { display: flex; gap: 18px; align-items: center; font-family: var(--font-d); font-size: 12.5px; letter-spacing: .1em; }
-.book-head a { color: #FFC85C; font-weight: 700; }
+.book-head a { color: #fff; font-weight: 700; text-decoration: underline; }
 .book-head button { color: rgba(255, 255, 255, .75); letter-spacing: .18em; font-weight: 700; }
 .book-head button:hover { color: #fff; }
 .book-stage { position: relative; width: min(1100px, 94vw); height: min(62vh, 620px); }
@@ -501,3 +501,91 @@ footer .disclaimer { max-width: 640px; opacity: .8; line-height: 1.7; }
   .rv { opacity: 1; transform: none; transition: none; }
   .marquee-track, .fc1, .fc2, .fc3, .twinkle { animation: none; }
 }
+
+/* ================================================================
+   FLAT EDITORIAL — 화이트 갤러리 톤 (직각·헤어라인·무그라데이션)
+   ================================================================ */
+
+/* 장식 제거 */
+.noise::after, .orb, .twinkle { display: none; }
+
+/* 직각 모서리 통일 */
+.float-card, .case, .case-media, .case-thumbs img, .film, .step, .clip,
+.sunny-gallery .g, .edu-card, .pages-fan img, .svc, .str, .work, .btn, .fbtn,
+.lang-toggle, .lang-toggle span, .fc-tag, .play-badge, .book-page, .book-nav,
+.book-auto, .bot-fab, .bot-panel, .msg, .bot-chips button, .bot-handoff a,
+.bot-input input, .bot-input button, .toast, .lb iframe, .lb video.lbv,
+.lb .imgwrap, .lb .imgwrap img, .ppr .k, .work .ext, .work .tallbar,
+.step .media img, .edu-card .media img { border-radius: 0 !important; }
+
+/* 흰 테두리·그림자 제거, 헤어라인으로 대체 */
+.float-card { border: none; box-shadow: 0 2px 24px rgba(0, 0, 0, .08); }
+.clip, .sunny-gallery .g, .work { border: 1px solid var(--line); box-shadow: none; }
+.case, .svc, .str, .edu-card, .step { border: 1px solid var(--line); box-shadow: none; background: #fff; }
+.film { box-shadow: none; }
+.case-media { box-shadow: none; }
+.work:hover, .svc:hover, .str:hover, .edu-card:hover, .film:hover, .step:hover { box-shadow: none; border-color: #c9c9c4; }
+.svc::after { display: none; }
+.str { background: #fff; }
+
+/* 플랫 타이포 컬러 — 그라데이션 텍스트 제거 */
+.hero h1 .l2 .word, #contact h2 .l2 {
+  background: none; -webkit-background-clip: initial; background-clip: initial;
+  color: var(--acc); -webkit-text-fill-color: var(--acc);
+}
+.nav-logo em { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--acc); }
+.str b { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--ink); }
+.eyebrow::before { background: var(--acc); }
+
+/* 버튼 — 사각, 흑백 + 포인트 */
+.btn-primary { background: var(--ink); color: #fff; box-shadow: none; }
+.btn-primary:hover { background: var(--acc); color: #fff; box-shadow: none; }
+.btn-ghost { border: 1px solid var(--ink); background: #fff; }
+.fbtn { box-shadow: none; border: 1px solid var(--line); background: #fff; }
+.fbtn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.lang-toggle span.on { background: var(--ink); color: #fff; }
+
+/* 마퀴 — 별 대신 슬래시 */
+.marquee-track span::after { content: '/'; color: #C9C9C4; font-size: inherit; }
+.marquee-track span { color: #9A9A96; }
+
+/* IP 섹션 배경 워시 제거 */
+#ip { background: var(--bg); }
+#stories, #edu, #works, #contact { background: var(--bg2); }
+
+/* 작품 캡션 — 상시 노출 (이미지 아래), 가독성 우선 */
+.work .cap {
+  position: static; opacity: 1; background: none;
+  padding: 12px 14px 14px; border-top: 1px solid var(--line);
+}
+.work .cap b { color: var(--ink); font-size: 14px; margin-top: 2px; }
+.work .cap span { color: var(--dim); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.work:hover .cap b { color: var(--acc); }
+.work .tallbar { background: var(--ink); color: #fff; }
+.work .ext { background: var(--ink); color: #fff; box-shadow: none; }
+.work .ext:hover { background: var(--acc); }
+
+/* 커서 — 모노크롬 */
+.cursor-dot { background: var(--ink); }
+.cursor-ring { border-color: rgba(17, 17, 17, .45); }
+.cursor-ring.hot { background: rgba(17, 17, 17, .9); border-color: transparent; }
+
+/* 필름 카드 태그 컬러 절제 */
+.film .tag { color: #fff; opacity: .75; }
+.film .play-badge { background: rgba(255, 255, 255, .92); }
+.film:hover .play-badge, .case-media:hover .play-badge { background: var(--acc); }
+
+/* 챗봇/토스트 플랫 */
+.bot-fab { box-shadow: 0 2px 20px rgba(0, 0, 0, .15); }
+.bot-panel { box-shadow: 0 8px 40px rgba(0, 0, 0, .16); border: 1px solid var(--line); }
+.bot-input button, .bot-chips button:hover { color: #fff; }
+.lang-toggle { background: #fff; }
+
+/* 플립북 */
+.book-page { box-shadow: 0 10px 60px rgba(0, 0, 0, .45); }
+.book-nav { box-shadow: none; }
+.book-dots i.on { background: var(--acc); }
+
+/* 케이스 미디어/썸네일 */
+.case-thumbs img { border: 1px solid var(--line); box-shadow: none; }
+.fc-tag { background: #fff; color: var(--ink); }
